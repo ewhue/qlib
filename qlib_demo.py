@@ -16,6 +16,7 @@ from qlib.tests.config import CSI300_BENCH, CSI300_GBDT_TASK
 
 # 运行我们创建的演示脚本
 
+def main():
     print("=" * 50)
     print("欢迎使用 Qlib 量化投资平台演示")
     print("=" * 50)

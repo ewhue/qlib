@@ -8,8 +8,11 @@ This example shows how to use Qlib without compiled extensions
 import os
 import sys
 
+QLIB_REPO_DIR = os.path.dirname(os.path.abspath(__file__))
+QLIB_DATA_DIR = os.path.expanduser(os.getenv("QLIB_DATA_DIR", "~/.qlib/qlib_data/cn_data"))
+
 # Add the qlib path to avoid import issues
-sys.path.insert(0, 'D:/gitub/qlib')
+sys.path.insert(0, QLIB_REPO_DIR)
 
 def main():
     print("=" * 60)
@@ -32,7 +35,7 @@ def main():
         print(f"   Available regions: CN={REG_CN}, US={REG_US}")
         
         # Show data path
-        data_path = os.path.expanduser("~/.qlib/qlib_data/cn_data")
+        data_path = QLIB_DATA_DIR
         print(f"   Default data path: {data_path}")
         print(f"   Data path exists: {os.path.exists(data_path)}")
         
@@ -41,7 +44,7 @@ def main():
     
     # 3. Show available models
     print("\n3. Available model examples:")
-    examples_path = "D:/gitub/qlib/examples/benchmarks"
+    examples_path = os.path.join(QLIB_REPO_DIR, "examples", "benchmarks")
     if os.path.exists(examples_path):
         models = [d for d in os.listdir(examples_path) 
                  if os.path.isdir(os.path.join(examples_path, d)) and d != '__pycache__']
@@ -56,14 +59,14 @@ def main():
     # 4. Show workflow configurations
     print("\n4. Available workflow configurations:")
     config_files = []
-    for root, dirs, files in os.walk("D:/gitub/qlib/examples"):
+    for root, dirs, files in os.walk(os.path.join(QLIB_REPO_DIR, "examples")):
         for file in files:
             if file.endswith('.yaml') or file.endswith('.yml'):
                 config_files.append(os.path.join(root, file))
     
     print(f"   Found {len(config_files)} configuration files:")
     for i, config in enumerate(config_files[:5], 1):  # Show first 5
-        rel_path = config.replace("D:/gitub/qlib/", "")
+        rel_path = os.path.relpath(config, QLIB_REPO_DIR)
         print(f"   {i}. {rel_path}")
     if len(config_files) > 5:
         print(f"   ... and {len(config_files) - 5} more")
